@@ -51,7 +51,7 @@ Recommended: a short looping GIF/MP4 of a 4DGS free-viewpoint render (camera orb
 
 ### Capture Space
 <p align="center"><img src="images/capture_space.jpg" width="85%" alt="Capture space"></p>
-<p align="center"><em>The classroom used for capture, with Basler camera rigs fixed to the ceiling. Intel RealSense cameras were mounted on tripods at learners' eye level for each capture session (not shown).</em></p>
+<p align="center"><em>The classroom used for capture, with Basler camera rigs fixed to the ceiling. Intel RealSense cameras were mounted on tripods extended to 152.4 cm on the learner side for each capture session (not shown).</em></p>
 
 ### Camera Layout
 <p align="center"><img src="images/camera_layout_top.png" width="75%" alt="Camera layout (oblique view)"></p>
@@ -94,7 +94,7 @@ A total of 45 cameras were installed: 20 Basler and 25 RealSense. The dataset co
 | Model | acA2500-60uc | L515 |
 | Installed cameras | 20 | 25 |
 | Views in dataset | 19 (1 erroneous view excluded) | 25 |
-| Mounting | Fixed to the ceiling (rigs of 5 per wall) | Tripods (learners' eye level) |
+| Mounting | Fixed to the ceiling (rigs of 5 per wall) | Tripods extended to 152.4 cm (learner side) |
 | Camera servers | 4 | 5 |
 | Resolution (original version) | 1952 × 1088 | 1920 × 1080 |
 | Resolution (compatible version) | 1920 × 1080 | 1920 × 1080 |
@@ -102,7 +102,7 @@ A total of 45 cameras were installed: 20 Basler and 25 RealSense. The dataset co
 
 - **Modality:** RGB only. Depth streams of the RealSense cameras and audio are not included.
 - **Camera arrangement:** All cameras face the center of the lecture space, and their positions and orientations are fixed during capture.
-- **Acquisition:** The cameras are distributed across 9 camera servers (5 cameras each) and captured simultaneously.
+- **Acquisition:** The cameras are distributed across 9 camera servers (5 cameras each) and captured simultaneously. The Basler servers sit on the ceiling rig (5 m USB 3.0 cables); each RealSense camera connects to a nearby server with a 0.5 m cable to prevent dropped frames.
 - **Synchronization:** Cameras of the same type are synchronized by our in-house software. Across the two camera types, frames are aligned afterward using a common event visible to all cameras: one studio light (ML100Bi) switched off once, while the classroom ceiling lights stayed on.
 
 ---
@@ -131,7 +131,8 @@ All released frames are on a common **30 fps timeline** (300 frames, ~10 s per s
 
 - **RealSense (30 fps):** each released frame is one captured frame.
 - **Basler (~19.8 fps):** each released frame is the captured frame nearest in time, so about one in three Basler frames in the released sequence repeats the previous frame. These repeats reflect the native capture rate, not missing data.
-- **Validation:** motion-energy cross-correlation between the raw Basler and raw RealSense sequences gives r = 0.98 with a residual offset of about 0.06 s (within one Basler frame interval).
+- **Validation (Scenario 1, recorded timestamps over the 300 released frames):** the 25 RealSense cameras keep fixed phases between −11 and +21 ms relative to their median (spread: mean 32.3 ms, maximum 32.7 ms, i.e. about one 30-fps frame); the Basler nearest-frame error stays within ±25 ms; and the selected Basler frames lag the selected RealSense frames by 8.7 ms on average (−18.7 to +36.1 ms per frame).
+- **Validation (Scenario 2, image motion):** motion-energy cross-correlation between the raw Basler and raw RealSense sequences gives r = 0.97 at zero lag and a maximum of r = 0.98 at +0.06 s (within one Basler frame interval).
 - **Frame mapping:** `XRC_S1_frame_map.csv` and `XRC_S2_frame_map.csv` in the scenario folders list, for every camera and released frame, the index of the source frame in the raw recording.
 
 ---
